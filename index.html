@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Superhero 3D Sandbox — 紐約 / 阿拉斯加神話 / 賽博龐克</title>
+    <script type="module" crossorigin src="./assets/index-DbtCTX7h.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DqBcmCV5.css">
+  </head>
+  <body>
+    <div id="hud">
+      <div class="hud-header">
+        <span id="map-title" class="hud-title">紐約曼哈頓</span>
+        <span id="hero-badge" class="badge-spider">蜘蛛英雄</span>
+      </div>
+      <div class="hud-stats">
+        <span>速度：<strong id="speed-val">0</strong> km/h</span>
+        <span>FPS：<strong id="fps-val">60</strong></span>
+        <span>制伏/擊落：<strong id="ko-val">0</strong></span>
+      </div>
+      <div class="hud-hp-row" aria-label="英雄生命值">
+        <span class="hud-hp-label">HP</span>
+        <div class="hud-hp-track">
+          <div id="hp-bar-fill" class="hud-hp-fill"></div>
+        </div>
+        <strong id="hp-val" class="hud-hp-val">130 / 130</strong>
+        <span id="hp-regen-tag" class="hud-hp-regen">回復中</span>
+      </div>
+      <div id="skill-hud" class="hud-skill-row" aria-label="招牌技能">
+        <span id="skill-key" class="hud-skill-key">X</span>
+        <div class="hud-skill-main">
+          <div class="hud-skill-top">
+            <span id="skill-name" class="hud-skill-name">蛛網炸彈</span>
+            <span id="skill-cd-text" class="hud-skill-cd ready">就緒</span>
+          </div>
+          <div class="hud-skill-bar">
+            <div id="skill-cd-fill" class="hud-skill-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hud-status">狀態：<strong id="state-val">地面移動</strong></div>
+    </div>
+
+    <div id="crosshair"></div>
+    <div id="bifrost-flash"></div>
+    <div id="hit-flash"></div>
+    <div id="time-slow-overlay"></div>
+    <div id="villain-banner" aria-live="polite">
+      <div class="vb-header">
+        <span id="vb-badge" class="vb-badge">反派遭遇</span>
+        <span id="vb-name" class="vb-name"></span>
+      </div>
+      <div id="vb-story" class="vb-story"></div>
+    </div>
+    <div id="toast"></div>
+    <div id="now-playing-toast" role="status" aria-live="polite" aria-label="正在播放音樂">
+      <span class="np-note" aria-hidden="true">♪</span>
+      <span id="np-title" class="np-title"></span>
+    </div>
+    <div id="bark-subtitle" role="status" aria-live="polite">
+      <span id="bark-speaker" class="bark-speaker"></span>
+      <span id="bark-text" class="bark-text"></span>
+    </div>
+    <div id="phone-buzz-hint" role="status" aria-live="polite" aria-label="手機微微震動">
+      <span class="pbh-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><line x1="11" y1="18" x2="13" y2="18"/><path d="M3.5 8.5c-.9 2-.9 5 0 7"/><path d="M20.5 8.5c.9 2 .9 5 0 7"/></svg>
+      </span>
+      <span class="pbh-text">手機微微震動…</span>
+    </div>
+    <div id="interact-prompt" role="status" aria-live="polite" aria-hidden="true">
+      <kbd id="ip-key" class="ip-key">E</kbd>
+      <div class="ip-body">
+        <div id="ip-title" class="ip-title"></div>
+        <div id="ip-sub" class="ip-sub"></div>
+      </div>
+    </div>
+    <div id="lock-hint">點擊畫面鎖定滑鼠開始遊戲（ESC 解鎖）</div>
+    <div id="version-badge" aria-label="版本">mobile v1</div>
+    <div id="loading-overlay" role="status" aria-live="polite" aria-label="遊戲載入中">
+      <div class="lo-card">
+        <div class="lo-title">NY SWING</div>
+        <div class="lo-sub">正在載入城市與英雄資料…</div>
+        <div class="lo-bar-track">
+          <div id="loading-bar-fill" class="lo-bar-fill"></div>
+        </div>
+        <div class="lo-meta">
+          <span id="loading-stage" class="lo-stage">初始化渲染器</span>
+          <strong id="loading-pct" class="lo-pct">0%</strong>
+        </div>
+      </div>
+    </div>
+
+    <div id="cinematic-intro" aria-live="assertive" aria-hidden="true">
+      <div class="ci-vignette"></div>
+      <div class="ci-bar ci-bar-top"></div>
+      <div class="ci-bar ci-bar-bottom">
+        <div class="ci-skip-hint">按任意鍵或點擊跳過</div>
+      </div>
+      <div id="villain-intro-card" class="ci-card">
+        <div class="ci-card-kicker">
+          <span id="vic-badge" class="ci-badge">裂界反派</span>
+          <span id="vic-epithet" class="ci-epithet"></span>
+        </div>
+        <div class="ci-name-wrap">
+          <div id="vic-name" class="ci-name"></div>
+          <div class="ci-accent-rule"></div>
+        </div>
+        <p id="vic-story" class="ci-story"></p>
+      </div>
+    </div>
+
+  </body>
+</html>
